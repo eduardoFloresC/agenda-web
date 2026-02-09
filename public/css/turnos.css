@@ -12,17 +12,6 @@
     cursor: grab;
 }
 
-table {
-    border-collapse: collapse;
-    width: 100%;
-}
-
-th,
-td {
-    padding: 8px;
-    text-align: left;
-}
-
 .estado.confirmado {
     color: green;
     font-weight: bold;

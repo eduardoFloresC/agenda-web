@@ -1,9 +1,10 @@
+<?php require_once 'app/views/layout/header.php'; ?>
+
 <h1>Usuarios</h1>
 
-<a href="index.php?c=admin&a=dashboard">⬅ Volver</a>
 
-<a href="index.php?c=usuarios&a=crear">➕ Crear usuario</a>
-<table border="1" cellpadding="8">
+<a class="btn" href="index.php?c=usuarios&a=crear">➕ Crear usuario</a>
+<table class="table">
     <tr>
         <th>ID</th>
         <th>Nombre</th>
@@ -20,3 +21,7 @@
         </tr>
     <?php endforeach; ?>
 </table>
+
+<a class="btn btn-secondary" href="index.php?c=admin&a=dashboard">⬅ Volver</a>
+
+<?php require_once 'app/views/layout/footer.php'; ?>

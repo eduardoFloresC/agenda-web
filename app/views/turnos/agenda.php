@@ -1,14 +1,10 @@
-<!DOCTYPE html>
-<html lang="es">
-
-<head>
-    <meta charset="UTF-8">
-    <title>Agenda</title>
-</head>
-
-<body>
+<?php 
+    $usarTurnosCss = true;
+    require_once 'app/views/layout/header.php'; ?>
 
     <h1>Agenda de Turnos</h1>
+
+    <a class="btn" href="index.php?c=turnos&a=crear">➕ Nuevo turno</a>
 
     <form method="GET" action="index.php" style="margin-bottom:20px;">
         <input type="hidden" name="c" value="turnos">
@@ -34,14 +30,14 @@
             </label>
         <?php endif; ?>
 
-        <button type="submit">Filtrar</button>
+        <button class="btn btn-tri" type="submit">Filtrar</button>
     </form>
 
     <?php if (empty($turnos)) : ?>
         <p>No hay turnos para los filtros seleccionados.</p>
     <?php else : ?>
 
-        <table border="1" cellpadding="5">
+        <table class="table">
             <tr>
                 <th>Fecha</th>
                 <th>Hora</th>
@@ -56,8 +52,8 @@
                 <tr>
                     <td><?= $turno['fecha'] ?></td>
                     <td><?= $turno['hora'] ?></td>
-                    <td><?= htmlspecialchars($turno['cliente']) ?></td>
-                    <td><?= htmlspecialchars($turno['telefono']) ?></td>
+                    <td><?= htmlspecialchars($turno['paciente_nombre'] ?? '') ?></td>
+                    <td><?= htmlspecialchars($turno['paciente_dni'] ?? '') ?></td>
                     <td><?= ucfirst($turno['estado']) ?></td>
 
                     <td>
@@ -70,7 +66,7 @@
                                 <option value="reprogramado">Reprogramado</option>
                             </select>
 
-                            <button type="submit">Cambiar</button>
+                            <button class="btn btn-tri" type="submit">Cambiar</button>
                         </form>
                     </td>
 
@@ -88,7 +84,7 @@
                                 <?php endforeach; ?>
                             </select>
 
-                            <button type="submit">Asignar</button>
+                            <button class="btn btn-tri" type="submit">Asignar</button>
                         </form>
                     </td>
                 </tr>
@@ -97,8 +93,6 @@
 
     <?php endif; ?>
 
-    <a href="index.php?c=admin&a=dashboard">⬅ Volver</a>
+    <a class="btn btn-secondary" href="index.php?c=admin&a=dashboard">⬅ Volver</a>
 
-</body>
-
-</html>
+<?php require_once 'app/views/layout/footer.php'; ?>

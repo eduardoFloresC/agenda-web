@@ -7,14 +7,14 @@ class Turno
     public static function crear($data)
     {
         $pdo = Database::connect();
+        $stmt = $pdo->prepare("
+        INSERT INTO turnos (paciente_id, profesional_id, fecha, hora)
+        VALUES (?, ?, ?, ?)
+    ");
 
-        $sql = "INSERT INTO turnos (cliente, telefono, fecha, hora, estado)
-            VALUES (?, ?, ?, ?, 'confirmado')";
-
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute([
-            $data['cliente'],
-            $data['telefono'],
+        return $stmt->execute([
+            $data['paciente_id'],
+            $data['profesional_id'],
             $data['fecha'],
             $data['hora']
         ]);
@@ -60,7 +60,15 @@ class Turno
     {
         $db = Database::connect();
 
-        $sql = "SELECT * FROM turnos WHERE 1=1";
+        $sql = "
+    SELECT 
+        t.*,
+        p.nombre AS paciente_nombre,
+        p.dni AS paciente_dni
+    FROM turnos t
+    INNER JOIN pacientes p ON p.id = t.paciente_id
+    WHERE 1=1
+";
         $params = [];
 
         if ($fecha) {

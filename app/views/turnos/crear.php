@@ -1,20 +1,90 @@
+<?php require_once 'app/views/layout/header.php'; ?>
+
 <h1>Nuevo Turno</h1>
 
-<form method="POST" action="index.php?c=turnos&a=guardar">
-    <label>Cliente</label><br>
-    <input type="text" name="cliente" required><br><br>
+<div class="form-box">
 
-    <label>Teléfono</label><br>
-    <input type="text" name="telefono" required><br><br>
+    <label>DNI del paciente</label>
+    <input type="text" id="dni" placeholder="Ingrese DNI">
 
-    <label>Fecha</label><br>
-    <input type="date" name="fecha" required><br><br>
+    <button type="button" class="btn" id="buscarPaciente">
+        Buscar paciente
+    </button>
 
-    <label>Hora</label><br>
-    <input type="time" name="hora" required><br><br>
+    <div id="resultadoPaciente" style="margin-top:15px;"></div>
 
-    <button type="submit">Guardar turno</button>
-</form>
+    <form method="POST" action="index.php?c=turnos&a=guardar" id="formTurno" style="display:none;">
+
+        <input type="hidden" name="paciente_id" id="paciente_id">
+
+        <label>Profesional</label>
+        <select name="profesional_id" required>
+            <option value="">Seleccione un profesional</option>
+            <?php foreach ($profesionales as $p): ?>
+                <option value="<?= $p['id'] ?>">
+                    <?= htmlspecialchars($p['nombre']) ?> (<?= $p['especialidad_nombre'] ?>)
+                </option>
+            <?php endforeach; ?>
+        </select>
+
+        <label>Fecha</label>
+        <input type="date" name="fecha" required>
+
+        <label>Hora</label>
+        <input type="time" name="hora" required>
+
+        <button class="btn" type="submit">
+            Guardar turno
+        </button>
+    </form>
+
+</div>
 
 <br>
-<a href="index.php?c=turnos&a=agenda">← Volver a agenda</a>
+
+<a class="btn btn-secondary" href="index.php?c=turnos&a=agenda">
+    ← Volver a agenda
+</a>
+
+<?php require_once 'app/views/layout/footer.php'; ?>
+
+<script>
+    $('#buscarPaciente').on('click', function() {
+
+        const dni = $('#dni').val().trim();
+
+        if (!dni) {
+            alert('Ingrese un DNI');
+            return;
+        }
+
+        $.get('index.php?c=pacientes&a=buscarPorDni', {
+            dni
+        }, function(data) {
+
+            if (data && data.id) {
+
+                $('#resultadoPaciente').html(
+                    `<strong>${data.nombre}</strong><br>
+                 DNI: ${data.dni}<br>
+                 Tel: ${data.telefono}`
+                );
+
+                $('#paciente_id').val(data.id);
+                $('#formTurno').show();
+
+            } else {
+
+                $('#resultadoPaciente').html(
+                    `Paciente no encontrado.<br>
+                 <a class="btn btn-secondary"
+                    href="index.php?c=pacientes&a=crear&dni=${dni}">
+                    Crear paciente
+                 </a>`
+                );
+
+                $('#formTurno').hide();
+            }
+        }, 'json');
+    });
+</script>

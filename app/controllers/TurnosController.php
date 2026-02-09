@@ -53,10 +53,12 @@ class TurnosController extends BaseController
     {
         session_start();
 
-        // admin y secretaria
         if (!isset($_SESSION['rol_id']) || !in_array($_SESSION['rol_id'], [1, 2])) {
             die("Acceso denegado");
         }
+
+        require_once 'app/models/Profesional.php';
+        $profesionales = Profesional::todos();
 
         require_once 'app/views/turnos/crear.php';
     }
@@ -70,8 +72,8 @@ class TurnosController extends BaseController
         }
 
         if (
-            empty($_POST['cliente']) ||
-            empty($_POST['telefono']) ||
+            empty($_POST['paciente_id']) ||
+            empty($_POST['profesional_id']) ||
             empty($_POST['fecha']) ||
             empty($_POST['hora'])
         ) {
@@ -81,10 +83,10 @@ class TurnosController extends BaseController
         require_once 'app/models/Turno.php';
 
         Turno::crear([
-            'cliente'  => $_POST['cliente'],
-            'telefono' => $_POST['telefono'],
-            'fecha'    => $_POST['fecha'],
-            'hora'     => $_POST['hora']
+            'paciente_id'    => $_POST['paciente_id'],
+            'profesional_id' => $_POST['profesional_id'],
+            'fecha'          => $_POST['fecha'],
+            'hora'           => $_POST['hora']
         ]);
 
         header("Location: index.php?c=turnos&a=agenda");
@@ -115,5 +117,21 @@ class TurnosController extends BaseController
         Turno::asignarProfesional($_POST['turno_id'], $_POST['profesional_id']);
 
         header("Location: index.php?c=turnos&a=agenda");
+    }
+
+    public function buscarPaciente()
+    {
+        session_start();
+
+        if (!in_array($_SESSION['rol_id'], [1, 2])) {
+            die("Acceso denegado");
+        }
+
+        require_once 'app/models/Paciente.php';
+
+        $dni = $_GET['dni'];
+        $paciente = Paciente::buscarPorDni($dni);
+
+        require_once 'app/views/turnos/resultado_paciente.php';
     }
 }

@@ -1,11 +1,10 @@
 <?php
-
-require_once 'BaseController.php';
 require_once 'app/models/Profesional.php';
+require_once 'app/models/Especialidad.php';
 
-class ProfesionalesController extends BaseController
+class ProfesionalesController
 {
-    private function authAdmin()
+    private function auth()
     {
         session_start();
         if ($_SESSION['rol_id'] != 1) {
@@ -15,30 +14,48 @@ class ProfesionalesController extends BaseController
 
     public function index()
     {
-        $this->authAdmin();
-        require_once 'app/models/Profesional.php';
+        $this->auth();
         $profesionales = Profesional::todos();
         require_once 'app/views/profesionales/index.php';
     }
 
     public function crear()
     {
-        $this->authAdmin();
+        $this->auth();
+        $especialidad = new Especialidad();
+        $especialidades = $especialidad->getAll();
         require_once 'app/views/profesionales/crear.php';
     }
 
     public function guardar()
     {
-        $this->authAdmin();
-        require_once 'app/models/Profesional.php';
+        $this->auth();
+        Profesional::crear($_POST);
+        header("Location: index.php?c=profesionales&a=index");
+        exit;
+    }
 
-        Profesional::crear([
-            'usuario_id'     => $_POST['usuario_id'] ?? null,
-            'nombre'         => $_POST['nombre'],
-            'especialidad'   => $_POST['especialidad'],
-            'duracion_turno' => $_POST['duracion_turno']
-        ]);
+    public function editar()
+    {
+        $this->auth();
+        $profesional = Profesional::buscar($_GET['id']);
+        $especialidad = new Especialidad();
+        $especialidades = $especialidad->getAll();
+        require_once 'app/views/profesionales/editar.php';
+    }
 
+    public function actualizar()
+    {
+        $this->auth();
+        Profesional::actualizar($_POST['id'], $_POST);
+        header("Location: index.php?c=profesionales&a=index");
+        exit;
+    }
+
+    public function desactivar()
+    {
+        $this->auth();
+        Profesional::desactivar($_GET['id']);
         header("Location: index.php?c=profesionales&a=index");
         exit;
     }

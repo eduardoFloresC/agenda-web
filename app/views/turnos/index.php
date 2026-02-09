@@ -1,6 +1,8 @@
+<?php require_once 'app/views/layout/header.php'; ?>
+
 <h2>Turnos</h2>
 
-<table border="1" cellpadding="6">
+<table class="table">
     <tr>
         <th>Fecha</th>
         <th>Hora</th>
@@ -25,3 +27,5 @@
         </tr>
     <?php endforeach; ?>
 </table>
+
+<?php require_once 'app/views/layout/footer.php'; ?>
